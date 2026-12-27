@@ -1124,6 +1124,96 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@custom-apps/grid-alignment@workspace:apps/grid-alignment":
+  version: 0.0.0-use.local
+  resolution: "@custom-apps/grid-alignment@workspace:apps/grid-alignment"
+  dependencies:
+    "@contentful/app-scripts": "npm:^4.1.16"
+    "@contentful/f36-components": "npm:^6.37.2"
+    "@contentful/f36-icons": "npm:^6.37.2"
+    "@custom-apps/shared": "workspace:*"
+    "@custom-apps/types": "workspace:*"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    typescript: "npm:~6.0.3"
+    vite: "npm:^8.4.6"
+  languageName: unknown
+  linkType: soft
+
+"@custom-apps/grid-column-responsiveness@workspace:apps/grid-column-responsiveness":
+  version: 0.0.0-use.local
+  resolution: "@custom-apps/grid-column-responsiveness@workspace:apps/grid-column-responsiveness"
+  dependencies:
+    "@contentful/app-scripts": "npm:^4.1.16"
+    "@contentful/f36-components": "npm:^6.37.2"
+    "@contentful/f36-icons": "npm:^6.37.2"
+    "@custom-apps/shared": "workspace:*"
+    "@custom-apps/types": "workspace:*"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    typescript: "npm:~6.0.3"
+    vite: "npm:^8.4.6"
+  languageName: unknown
+  linkType: soft
+
+"@custom-apps/grid-spacing@workspace:apps/grid-spacing":
+  version: 0.0.0-use.local
+  resolution: "@custom-apps/grid-spacing@workspace:apps/grid-spacing"
+  dependencies:
+    "@contentful/app-scripts": "npm:^4.1.16"
+    "@contentful/f36-components": "npm:^6.37.2"
+    "@contentful/f36-icons": "npm:^6.37.2"
+    "@custom-apps/shared": "workspace:*"
+    "@custom-apps/types": "workspace:*"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    typescript: "npm:~6.0.3"
+    vite: "npm:^8.4.6"
+  languageName: unknown
+  linkType: soft
+
+"@custom-apps/shared@workspace:*, @custom-apps/shared@workspace:packages/shared":
+  version: 0.0.0-use.local
+  resolution: "@custom-apps/shared@workspace:packages/shared"
+  dependencies:
+    "@contentful/app-sdk": "npm:^5.2.0"
+    "@contentful/f36-components": "npm:^6.37.2"
+    "@contentful/f36-icons": "npm:^6.37.2"
+    "@contentful/f36-tokens": "npm:^6.3.1"
+    "@custom-apps/types": "workspace:*"
+    "@testing-library/dom": "npm:^10.4.2"
+    "@testing-library/react": "npm:^16.3.3"
+    "@testing-library/user-event": "npm:^14.6.15"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    typescript: "npm:~6.0.3"
+  languageName: unknown
+  linkType: soft
+
+"@custom-apps/table@workspace:apps/table":
+  version: 0.0.0-use.local
+  resolution: "@custom-apps/table@workspace:apps/table"
+  dependencies:
+    "@contentful/app-scripts": "npm:^4.1.16"
+    "@contentful/f36-components": "npm:^6.37.2"
+    "@contentful/f36-icons": "npm:^6.37.2"
+    "@custom-apps/shared": "workspace:*"
+    "@custom-apps/types": "workspace:*"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    typescript: "npm:~6.0.3"
+    vite: "npm:^8.4.6"
+  languageName: unknown
+  linkType: soft
+
+"@custom-apps/types@workspace:*, @custom-apps/types@workspace:packages/types":
+  version: 0.0.0-use.local
+  resolution: "@custom-apps/types@workspace:packages/types"
+  dependencies:
+    typescript: "npm:~6.0.3"
+  languageName: unknown
+  linkType: soft
+
 "@emotion/babel-plugin@npm:^11.13.5":
   version: 11.13.5
   resolution: "@emotion/babel-plugin@npm:11.13.5"
@@ -1544,96 +1634,6 @@ __metadata:
   checksum: 10c0/cf0c2f790669cccf3a1fd6d9fb71defdf90d5ccabca6ea265829288291cad18f19fee115932e9a44e16bba94d1f093f92a1cdb197e88b60a5b7a2f6a923bf01d
   languageName: node
   linkType: hard
-
-"@field-apps/grid-alignment@workspace:apps/grid-alignment":
-  version: 0.0.0-use.local
-  resolution: "@field-apps/grid-alignment@workspace:apps/grid-alignment"
-  dependencies:
-    "@contentful/app-scripts": "npm:^4.1.16"
-    "@contentful/f36-components": "npm:^6.37.2"
-    "@contentful/f36-icons": "npm:^6.37.2"
-    "@field-apps/shared": "workspace:*"
-    "@field-apps/types": "workspace:*"
-    react: "npm:^19.3.1"
-    react-dom: "npm:^19.3.1"
-    typescript: "npm:~6.0.3"
-    vite: "npm:^8.4.6"
-  languageName: unknown
-  linkType: soft
-
-"@field-apps/grid-column-responsiveness@workspace:apps/grid-column-responsiveness":
-  version: 0.0.0-use.local
-  resolution: "@field-apps/grid-column-responsiveness@workspace:apps/grid-column-responsiveness"
-  dependencies:
-    "@contentful/app-scripts": "npm:^4.1.16"
-    "@contentful/f36-components": "npm:^6.37.2"
-    "@contentful/f36-icons": "npm:^6.37.2"
-    "@field-apps/shared": "workspace:*"
-    "@field-apps/types": "workspace:*"
-    react: "npm:^19.3.1"
-    react-dom: "npm:^19.3.1"
-    typescript: "npm:~6.0.3"
-    vite: "npm:^8.4.6"
-  languageName: unknown
-  linkType: soft
-
-"@field-apps/grid-spacing@workspace:apps/grid-spacing":
-  version: 0.0.0-use.local
-  resolution: "@field-apps/grid-spacing@workspace:apps/grid-spacing"
-  dependencies:
-    "@contentful/app-scripts": "npm:^4.1.16"
-    "@contentful/f36-components": "npm:^6.37.2"
-    "@contentful/f36-icons": "npm:^6.37.2"
-    "@field-apps/shared": "workspace:*"
-    "@field-apps/types": "workspace:*"
-    react: "npm:^19.3.1"
-    react-dom: "npm:^19.3.1"
-    typescript: "npm:~6.0.3"
-    vite: "npm:^8.4.6"
-  languageName: unknown
-  linkType: soft
-
-"@field-apps/shared@workspace:*, @field-apps/shared@workspace:packages/shared":
-  version: 0.0.0-use.local
-  resolution: "@field-apps/shared@workspace:packages/shared"
-  dependencies:
-    "@contentful/app-sdk": "npm:^5.2.0"
-    "@contentful/f36-components": "npm:^6.37.2"
-    "@contentful/f36-icons": "npm:^6.37.2"
-    "@contentful/f36-tokens": "npm:^6.3.1"
-    "@field-apps/types": "workspace:*"
-    "@testing-library/dom": "npm:^10.4.2"
-    "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.15"
-    react: "npm:^19.3.1"
-    react-dom: "npm:^19.3.1"
-    typescript: "npm:~6.0.3"
-  languageName: unknown
-  linkType: soft
-
-"@field-apps/table@workspace:apps/table":
-  version: 0.0.0-use.local
-  resolution: "@field-apps/table@workspace:apps/table"
-  dependencies:
-    "@contentful/app-scripts": "npm:^4.1.16"
-    "@contentful/f36-components": "npm:^6.37.2"
-    "@contentful/f36-icons": "npm:^6.37.2"
-    "@field-apps/shared": "workspace:*"
-    "@field-apps/types": "workspace:*"
-    react: "npm:^19.3.1"
-    react-dom: "npm:^19.3.1"
-    typescript: "npm:~6.0.3"
-    vite: "npm:^8.4.6"
-  languageName: unknown
-  linkType: soft
-
-"@field-apps/types@workspace:*, @field-apps/types@workspace:packages/types":
-  version: 0.0.0-use.local
-  resolution: "@field-apps/types@workspace:packages/types"
-  dependencies:
-    typescript: "npm:~6.0.3"
-  languageName: unknown
-  linkType: soft
 
 "@floating-ui/core@npm:^1.8.1":
   version: 1.8.1

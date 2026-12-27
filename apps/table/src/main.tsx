@@ -1,5 +1,5 @@
-import { mountFieldApp } from '@field-apps/shared';
-import type { ITableValue } from '@field-apps/types';
+import { mountFieldApp } from '@custom-apps/shared';
+import type { ITableValue } from '@custom-apps/types';
 
 import { TableEditor } from './TableEditor';
 

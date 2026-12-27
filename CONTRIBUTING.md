@@ -30,7 +30,7 @@ yarn build
 
 Tests live next to the code as `*.test.ts(x)` and run with Vitest and Testing Library.
 
-- Editors are tested through the UI with `renderEditor` from `@field-apps/shared/testing`, asserting the **exact value stored** in the mock field.
+- Editors are tested through the UI with `renderEditor` from `@custom-apps/shared/testing`, asserting the **exact value stored** in the mock field.
 - A fix needs a test that fails without it.
 - Include the negative cases: what must not be stored matters as much as what is.
 

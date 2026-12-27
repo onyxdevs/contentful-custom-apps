@@ -47,11 +47,11 @@ const importOrder = [
     {
         groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
         pathGroups: [
-            { pattern: '@field-apps/**', group: 'internal', position: 'before' },
+            { pattern: '@custom-apps/**', group: 'internal', position: 'before' },
             { pattern: '../**', group: 'parent', position: 'before' },
             { pattern: './**', group: 'parent', position: 'after' },
         ],
-        pathGroupsExcludedImportTypes: ['@field-apps/**'],
+        pathGroupsExcludedImportTypes: ['@custom-apps/**'],
         'newlines-between': 'always',
         alphabetize: { order: 'asc', caseInsensitive: true },
         distinctGroup: false,

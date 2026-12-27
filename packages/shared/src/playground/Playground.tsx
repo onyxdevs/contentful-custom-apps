@@ -38,7 +38,7 @@ const readStored = (storageKey: string): unknown => {
  */
 export function Playground({ title, storageKey, editor, samples = [] }: IPlaygroundProps): ReactElement {
     const Editor = editor;
-    const key = `field-apps:${storageKey}`;
+    const key = `custom-apps:${storageKey}`;
     const sdk = useMemo(() => createMockFieldSdk({ initialValue: readStored(key) }), [key]);
     const [stored, setStored] = useState<unknown>(() => sdk.field.getValue());
     const [isDisabled, setIsDisabled] = useState(false);

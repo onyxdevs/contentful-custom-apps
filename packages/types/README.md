@@ -1,4 +1,4 @@
-# @field-apps/types
+# @custom-apps/types
 
 TypeScript types and constants for the JSON values the apps store: `TAlignmentValue`, `TColumnResponsivenessValue`, `TSpacingValue`, `ITableValue`, plus `BREAKPOINTS` and `BREAKPOINT_MIN_WIDTHS`.
 

@@ -32,7 +32,7 @@ To center a half-width column, give it a span of 6 and an offset of 3.
 ## Develop
 
 ```bash
-yarn workspace @field-apps/grid-column-responsiveness dev    # http://localhost:3001
+yarn workspace @custom-apps/grid-column-responsiveness dev    # http://localhost:3001
 ```
 
 See [docs/grid-system.md](../../docs/grid-system.md) for breakpoints and how to turn the value into CSS.

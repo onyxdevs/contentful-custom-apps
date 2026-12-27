@@ -1,4 +1,4 @@
-import type { ITableValue } from '@field-apps/types';
+import type { ITableValue } from '@custom-apps/types';
 
 type TRows = string[][];
 

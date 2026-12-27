@@ -8,8 +8,8 @@ import {
     setResponsiveProperty,
     useFieldValue,
     type IBreakpointTableColumn,
-} from '@field-apps/shared';
-import type { IAlignment, TAlignmentValue } from '@field-apps/types';
+} from '@custom-apps/shared';
+import type { IAlignment, TAlignmentValue } from '@custom-apps/types';
 
 import { ALIGNMENT_OPTIONS } from './options';
 

@@ -1,5 +1,5 @@
-import { mountFieldApp } from '@field-apps/shared';
-import type { TAlignmentValue } from '@field-apps/types';
+import { mountFieldApp } from '@custom-apps/shared';
+import type { TAlignmentValue } from '@custom-apps/types';
 
 import { AlignmentEditor } from './AlignmentEditor';
 

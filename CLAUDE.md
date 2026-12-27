@@ -18,7 +18,7 @@ Workspace packages are consumed as TypeScript source (no build step, no `dist`).
 
 ```bash
 yarn dev                                   # all apps: 3001 responsiveness, 3002 spacing, 3003 alignment, 3004 table
-yarn workspace @field-apps/table dev       # one app
+yarn workspace @custom-apps/table dev       # one app
 yarn test                                  # vitest, all workspaces
 yarn vitest run apps/table                 # one app's tests
 yarn docs:media                            # regenerate docs/images (needs yarn dev running, Chrome, ffmpeg)

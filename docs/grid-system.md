@@ -52,7 +52,7 @@ The exact properties of each app are documented in its README, and typed in [`pa
 Because a missing value means "inherit from the smaller breakpoint", plain `min-width` media queries reproduce the behaviour with no extra logic: emit only the declarations that are present, smallest breakpoint first.
 
 ```ts
-import { BREAKPOINTS, BREAKPOINT_MIN_WIDTHS, type TResponsive } from '@field-apps/types';
+import { BREAKPOINTS, BREAKPOINT_MIN_WIDTHS, type TResponsive } from '@custom-apps/types';
 
 /** Builds CSS for one element from a responsive value. */
 function toCss<TValue>(

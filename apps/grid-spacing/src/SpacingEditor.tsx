@@ -8,8 +8,8 @@ import {
     useFieldValue,
     useInvalidDrafts,
     type IBreakpointTableColumn,
-} from '@field-apps/shared';
-import type { TBreakpoint, TSpacing, TSpacingSide, TSpacingValue } from '@field-apps/types';
+} from '@custom-apps/shared';
+import type { TBreakpoint, TSpacing, TSpacingSide, TSpacingValue } from '@custom-apps/types';
 
 import { isCssSpacing } from './cssLength';
 
