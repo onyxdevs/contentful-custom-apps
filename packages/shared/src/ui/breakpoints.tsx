@@ -1,4 +1,5 @@
 import { DesktopIcon, DeviceMobileCameraIcon, DeviceTabletIcon, LaptopIcon } from '@contentful/f36-icons';
+import tokens from '@contentful/f36-tokens';
 import type { ReactElement } from 'react';
 
 import { BREAKPOINT_MIN_WIDTHS, type TBreakpoint } from '@field-apps/types';
@@ -30,5 +31,13 @@ export const inheritLabel = (breakpoint: TBreakpoint): string => (breakpoint ===
 export function BreakpointIcon({ breakpoint }: { breakpoint: TBreakpoint }): ReactElement {
     const { Icon, isLandscape } = BREAKPOINT_INFO[breakpoint];
 
-    return <Icon aria-hidden style={isLandscape ? { transform: 'rotate(90deg)' } : undefined} />;
+    // Green and part-filled, as the device icons were in the original 2022 apps.
+    return (
+        <Icon
+            aria-hidden
+            color={tokens.green500}
+            isActive
+            style={isLandscape ? { transform: 'rotate(90deg)' } : undefined}
+        />
+    );
 }
