@@ -1,0 +1,43 @@
+name: Bug report
+description: An editor misbehaves or stores the wrong value
+labels: [bug]
+body:
+    - type: dropdown
+      id: app
+      attributes:
+          label: Which app?
+          options:
+              - Grid Alignment
+              - Grid Column Responsiveness
+              - Grid Spacing
+              - Table
+      validations:
+          required: true
+    - type: textarea
+      id: what-happened
+      attributes:
+          label: What happened, and what did you expect?
+          placeholder: 'Choosing "Hidden" for tablets stored "hide": false instead of true.'
+      validations:
+          required: true
+    - type: textarea
+      id: value
+      attributes:
+          label: Stored JSON
+          description: The field's value before and after, if you can share it. The local playground (`yarn dev`) shows it live.
+          render: json
+    - type: dropdown
+      id: surface
+      attributes:
+          label: Where did you see it?
+          options:
+              - Inside the Contentful web app
+              - In the local playground
+              - Both
+      validations:
+          required: true
+    - type: input
+      id: version
+      attributes:
+          label: Version / browser
+          placeholder: commit abc1234, Chrome 143 on macOS

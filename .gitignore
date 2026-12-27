@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+yarn-error.log
+
+# Yarn (we use node_modules, not zero-installs: only the lockfile is shared)
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+
+# Caches
+.eslintcache
+.stylelintcache
+
+# Environment variables (Contentful org/app ids and tokens live here)
+.env*
+!.env.example
+
+# Private reference material: never commit
+*.pdf
+_private/

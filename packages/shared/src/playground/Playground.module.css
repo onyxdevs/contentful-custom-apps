@@ -1,0 +1,36 @@
+.page {
+    min-height: 100vh;
+    padding: 1.5rem;
+    background: #f7f9fa;
+    box-sizing: border-box;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 768px) minmax(16rem, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    margin-top: 1rem;
+}
+
+@media (width <= 1100px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.panel {
+    padding: 1rem 1.5rem;
+    background: #fff;
+    border: 1px solid #cfd9e0;
+    border-radius: 6px;
+}
+
+.json {
+    margin: 0.5rem 0 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

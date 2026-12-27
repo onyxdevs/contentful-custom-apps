@@ -1,0 +1,32 @@
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0.75rem 0.75rem;
+    margin: -0.75rem;
+    table-layout: fixed;
+}
+
+.table th {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #111b2b;
+    text-align: start;
+}
+
+.table td {
+    vertical-align: top;
+}
+
+.table .device {
+    width: 4.5rem;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.deviceLabel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+}

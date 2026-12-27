@@ -1,0 +1,37 @@
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+      open-pull-requests-limit: 5
+      groups:
+          # One PR for routine bumps instead of one per package
+          minor-and-patch:
+              update-types: [minor, patch]
+          # ESLint and its companions only work when upgraded together
+          eslint-major:
+              patterns: ['eslint', '@eslint/*', 'eslint-*', 'typescript-eslint']
+              update-types: [major]
+          # React, its types and the testing library move together
+          react-major:
+              patterns: ['react', 'react-dom', '@types/react', '@types/react-dom', '@testing-library/react']
+              update-types: [major]
+          # Forma 36 packages share one version number
+          forma36-major:
+              patterns: ['@contentful/f36-*']
+              update-types: [major]
+      ignore:
+          # Type definitions must match the OLDEST supported Node (see "engines"),
+          # not the newest: bump this by hand when the minimum Node version changes
+          - dependency-name: '@types/node'
+            update-types: [version-update:semver-major]
+          # Held at 6.0: typescript-eslint supports TypeScript < 6.1 only. Remove once a
+          # typescript-eslint release widens that range (TypeScript 7 is already out).
+          - dependency-name: typescript
+            update-types: [version-update:semver-major, version-update:semver-minor]
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: monthly

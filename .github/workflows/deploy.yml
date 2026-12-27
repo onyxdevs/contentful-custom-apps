@@ -1,0 +1,78 @@
+name: Deploy app to Contentful
+
+# Manual only: builds one app and uploads the bundle to its Contentful app definition,
+# where it is activated immediately.
+#
+# Needs these repository secrets:
+#   CONTENTFUL_ORG_ID, CONTENTFUL_ACCESS_TOKEN
+# and one app definition id per app, as repository variables:
+#   APP_DEF_ID_GRID_ALIGNMENT, APP_DEF_ID_GRID_COLUMN_RESPONSIVENESS,
+#   APP_DEF_ID_GRID_SPACING, APP_DEF_ID_TABLE
+on:
+    workflow_dispatch:
+        inputs:
+            app:
+                description: App to deploy
+                required: true
+                type: choice
+                options:
+                    - grid-alignment
+                    - grid-column-responsiveness
+                    - grid-spacing
+                    - table
+
+concurrency:
+    group: deploy-${{ inputs.app }}
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+jobs:
+    deploy:
+        name: Deploy ${{ inputs.app }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+
+            - name: Enable Corepack
+              run: corepack enable
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: 22.x
+                  cache: yarn
+
+            - name: Install dependencies
+              run: yarn install --immutable
+
+            - name: Test
+              run: yarn test
+
+            - name: Build
+              run: yarn workspace @field-apps/${{ inputs.app }} build
+
+            - name: Resolve the app definition id
+              id: definition
+              env:
+                  APP: ${{ inputs.app }}
+                  IDS: ${{ toJSON(vars) }}
+              run: |
+                  key="APP_DEF_ID_$(echo "$APP" | tr 'a-z-' 'A-Z_')"
+                  id="$(echo "$IDS" | jq -r --arg key "$key" '.[$key] // empty')"
+                  if [ -z "$id" ]; then
+                    echo "::error::Repository variable $key is not set."
+                    exit 1
+                  fi
+                  echo "id=$id" >> "$GITHUB_OUTPUT"
+
+            - name: Upload bundle
+              env:
+                  CONTENTFUL_ORG_ID: ${{ secrets.CONTENTFUL_ORG_ID }}
+                  CONTENTFUL_ACCESS_TOKEN: ${{ secrets.CONTENTFUL_ACCESS_TOKEN }}
+                  CONTENTFUL_APP_DEF_ID: ${{ steps.definition.outputs.id }}
+              run: yarn workspace @field-apps/${{ inputs.app }} upload-ci

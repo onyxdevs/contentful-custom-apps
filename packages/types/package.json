@@ -1,0 +1,25 @@
+{
+    "name": "@field-apps/types",
+    "version": "1.0.0",
+    "description": "TypeScript types and constants for the JSON values stored by the Contentful field apps",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "type-check": "tsc --noEmit"
+    },
+    "author": {
+        "name": "Obada Qawwas",
+        "email": "info@onyxdev.net",
+        "url": "https://onyxdev.net"
+    },
+    "license": "SEE LICENSE IN LICENSE",
+    "engines": {
+        "node": ">=22.12.0"
+    },
+    "devDependencies": {
+        "typescript": "~6.0.3"
+    }
+}

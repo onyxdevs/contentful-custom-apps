@@ -1,0 +1,43 @@
+{
+    "name": "@field-apps/grid-alignment",
+    "version": "1.0.0",
+    "description": "Contentful field editor for flex direction, axis alignment and text alignment per breakpoint",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "type-check": "tsc --noEmit",
+        "create-app-definition": "contentful-app-scripts create-app-definition",
+        "upload": "contentful-app-scripts upload --bundle-dir ./dist",
+        "upload-ci": "contentful-app-scripts upload --ci --bundle-dir ./dist --organization-id $CONTENTFUL_ORG_ID --definition-id $CONTENTFUL_APP_DEF_ID --token $CONTENTFUL_ACCESS_TOKEN"
+    },
+    "keywords": [
+        "contentful",
+        "contentful-app",
+        "field-editor"
+    ],
+    "author": {
+        "name": "Obada Qawwas",
+        "email": "info@onyxdev.net",
+        "url": "https://onyxdev.net"
+    },
+    "license": "SEE LICENSE IN LICENSE",
+    "engines": {
+        "node": ">=22.12.0"
+    },
+    "dependencies": {
+        "@contentful/f36-components": "^6.37.2",
+        "@contentful/f36-icons": "^6.37.2",
+        "@field-apps/shared": "workspace:*",
+        "@field-apps/types": "workspace:*",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1"
+    },
+    "devDependencies": {
+        "@contentful/app-scripts": "^4.1.16",
+        "typescript": "~6.0.3",
+        "vite": "^8.4.6"
+    }
+}

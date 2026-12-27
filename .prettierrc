@@ -1,0 +1,22 @@
+{
+    "printWidth": 120,
+    "tabWidth": 4,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": true,
+    "trailingComma": "all",
+    "overrides": [
+        {
+            "files": "*.yaml",
+            "options": {
+                "tabWidth": 4
+            }
+        },
+        {
+            "files": "*.yml",
+            "options": {
+                "tabWidth": 4
+            }
+        }
+    ]
+}
