@@ -1,5 +1,5 @@
-import { mountFieldApp } from '@field-apps/shared';
-import type { TColumnResponsivenessValue } from '@field-apps/types';
+import { mountFieldApp } from '@custom-apps/shared';
+import type { TColumnResponsivenessValue } from '@custom-apps/types';
 
 import { ResponsivenessEditor } from './ResponsivenessEditor';
 

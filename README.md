@@ -48,7 +48,7 @@ The steps are the same for every app; `table` is used as the example.
 1. **Create the app definition** (once per organization):
 
     ```bash
-    yarn workspace @field-apps/table create-app-definition
+    yarn workspace @custom-apps/table create-app-definition
     ```
 
     When asked, choose the **Entry field** location and the **JSON object** field type.
@@ -56,14 +56,14 @@ The steps are the same for every app; `table` is used as the example.
 2. **Build and upload the bundle.** Contentful hosts it for you:
 
     ```bash
-    yarn workspace @field-apps/table build
-    yarn workspace @field-apps/table upload
+    yarn workspace @custom-apps/table build
+    yarn workspace @custom-apps/table upload
     ```
 
 3. **Install the app** into a space and environment from _Apps → Custom apps_.
 4. **Use it on a field**: in your content model add a _JSON object_ field, open its _Appearance_ tab and pick the app.
 
-To develop against a real space, point the app definition's URL at the dev server (for example `http://localhost:3004`) and run `yarn workspace @field-apps/table dev`.
+To develop against a real space, point the app definition's URL at the dev server (for example `http://localhost:3004`) and run `yarn workspace @custom-apps/table dev`.
 
 ## Repository layout
 
@@ -82,15 +82,15 @@ docs/
 
 ## Scripts
 
-| Command                                | What it does                                    |
-| -------------------------------------- | ----------------------------------------------- |
-| `yarn dev`                             | Start every app's dev server                    |
-| `yarn workspace @field-apps/<app> dev` | Start one app                                   |
-| `yarn build`                           | Build every app into `apps/<app>/dist`          |
-| `yarn test`                            | Run all tests once (`yarn test:watch` to watch) |
-| `yarn type-check`                      | Type-check every workspace                      |
-| `yarn lint` / `yarn lint:fix`          | ESLint and Stylelint                            |
-| `yarn format` / `yarn format:check`    | Prettier                                        |
+| Command                                 | What it does                                    |
+| --------------------------------------- | ----------------------------------------------- |
+| `yarn dev`                              | Start every app's dev server                    |
+| `yarn workspace @custom-apps/<app> dev` | Start one app                                   |
+| `yarn build`                            | Build every app into `apps/<app>/dist`          |
+| `yarn test`                             | Run all tests once (`yarn test:watch` to watch) |
+| `yarn type-check`                       | Type-check every workspace                      |
+| `yarn lint` / `yarn lint:fix`           | ESLint and Stylelint                            |
+| `yarn format` / `yarn format:check`     | Prettier                                        |
 
 ## Design notes
 

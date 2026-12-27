@@ -1,4 +1,4 @@
-import { GRID_COLUMNS, type TColumnOffset, type TColumnSpan } from '@field-apps/types';
+import { GRID_COLUMNS, type TColumnOffset, type TColumnSpan } from '@custom-apps/types';
 
 const FRACTIONS: Readonly<Record<number, string>> = {
     1: '1/12',

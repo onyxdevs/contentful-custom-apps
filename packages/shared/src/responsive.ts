@@ -1,4 +1,4 @@
-import { BREAKPOINTS, type TBreakpoint, type TResponsive } from '@field-apps/types';
+import { BREAKPOINTS, type TBreakpoint, type TResponsive } from '@custom-apps/types';
 
 /**
  * Returns a copy of a responsive value with one property set, or removed when

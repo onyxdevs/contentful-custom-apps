@@ -41,5 +41,5 @@ Removing a row or column that contains text asks for confirmation first.
 ## Develop
 
 ```bash
-yarn workspace @field-apps/table dev    # http://localhost:3004
+yarn workspace @custom-apps/table dev    # http://localhost:3004
 ```

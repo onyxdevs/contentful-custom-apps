@@ -12,8 +12,8 @@ import {
 import { CopySimpleIcon, DownloadSimpleIcon, PlusIcon, XIcon } from '@contentful/f36-icons';
 import { Fragment, useState, type ReactElement } from 'react';
 
-import { EditorAccordion, useFieldValue } from '@field-apps/shared';
-import type { ITableValue } from '@field-apps/types';
+import { EditorAccordion, useFieldValue } from '@custom-apps/shared';
+import type { ITableValue } from '@custom-apps/types';
 
 import { PasteModal } from './PasteModal';
 import {

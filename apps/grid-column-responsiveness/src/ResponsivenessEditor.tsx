@@ -9,8 +9,8 @@ import {
     useFieldValue,
     useInvalidDrafts,
     type IBreakpointTableColumn,
-} from '@field-apps/shared';
-import type { IColumnResponsiveness, TBreakpoint, TColumnResponsivenessValue } from '@field-apps/types';
+} from '@custom-apps/shared';
+import type { IColumnResponsiveness, TBreakpoint, TColumnResponsivenessValue } from '@custom-apps/types';
 
 import {
     OFFSET_OPTIONS,

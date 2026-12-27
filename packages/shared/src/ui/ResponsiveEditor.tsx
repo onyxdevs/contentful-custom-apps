@@ -1,7 +1,7 @@
 import { Note } from '@contentful/f36-components';
 import type { ReactElement, ReactNode } from 'react';
 
-import type { TBreakpoint } from '@field-apps/types';
+import type { TBreakpoint } from '@custom-apps/types';
 
 import { BreakpointTable, type IBreakpointTableColumn } from './BreakpointTable';
 import { EditorAccordion } from './EditorAccordion';

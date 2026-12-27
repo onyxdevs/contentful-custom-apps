@@ -1,5 +1,5 @@
 {
-    "name": "@field-apps/grid-alignment",
+    "name": "@custom-apps/grid-alignment",
     "version": "1.0.0",
     "description": "Contentful field editor for flex direction, axis alignment and text alignment per breakpoint",
     "private": true,
@@ -30,8 +30,8 @@
     "dependencies": {
         "@contentful/f36-components": "^6.37.2",
         "@contentful/f36-icons": "^6.37.2",
-        "@field-apps/shared": "workspace:*",
-        "@field-apps/types": "workspace:*",
+        "@custom-apps/shared": "workspace:*",
+        "@custom-apps/types": "workspace:*",
         "react": "^19.3.1",
         "react-dom": "^19.3.1"
     },

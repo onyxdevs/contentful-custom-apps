@@ -1,5 +1,5 @@
 {
-    "name": "@field-apps/types",
+    "name": "@custom-apps/types",
     "version": "1.0.0",
     "description": "TypeScript types and constants for the JSON values stored by the Contentful field apps",
     "private": true,

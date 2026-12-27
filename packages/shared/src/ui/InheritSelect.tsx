@@ -1,7 +1,7 @@
 import { Select } from '@contentful/f36-components';
 import type { ReactElement } from 'react';
 
-import type { TBreakpoint } from '@field-apps/types';
+import type { TBreakpoint } from '@custom-apps/types';
 
 import { inheritLabel } from './breakpoints';
 

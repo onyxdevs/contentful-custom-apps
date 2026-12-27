@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react';
 
-import { BREAKPOINTS, type TBreakpoint } from '@field-apps/types';
+import { BREAKPOINTS, type TBreakpoint } from '@custom-apps/types';
 
 import { BREAKPOINT_INFO, BreakpointIcon } from './breakpoints';
 import styles from './BreakpointTable.module.css';

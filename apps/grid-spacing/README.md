@@ -32,7 +32,7 @@ Text that is not valid yet, such as `16` while typing `16px`, is highlighted and
 ## Develop
 
 ```bash
-yarn workspace @field-apps/grid-spacing dev    # http://localhost:3002
+yarn workspace @custom-apps/grid-spacing dev    # http://localhost:3002
 ```
 
 See [docs/grid-system.md](../../docs/grid-system.md) for breakpoints and how to turn the value into CSS.

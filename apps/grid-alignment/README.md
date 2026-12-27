@@ -29,7 +29,7 @@ The stored strings are the CSS keywords themselves, so they can be written strai
 ## Develop
 
 ```bash
-yarn workspace @field-apps/grid-alignment dev    # http://localhost:3003
+yarn workspace @custom-apps/grid-alignment dev    # http://localhost:3003
 ```
 
 See [docs/grid-system.md](../../docs/grid-system.md) for breakpoints and how to turn the value into CSS.

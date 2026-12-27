@@ -1,6 +1,6 @@
 import { screen, waitFor } from '@testing-library/react';
 
-import { openAccordion, renderEditor } from '@field-apps/shared/testing';
+import { openAccordion, renderEditor } from '@custom-apps/shared/testing';
 
 import { SpacingEditor } from './SpacingEditor';
 

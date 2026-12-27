@@ -1,4 +1,4 @@
-import type { IAlignment } from '@field-apps/types';
+import type { IAlignment } from '@custom-apps/types';
 
 type TOptions = {
     readonly [TKey in keyof IAlignment]-?: readonly { value: NonNullable<IAlignment[TKey]>; label: string }[];

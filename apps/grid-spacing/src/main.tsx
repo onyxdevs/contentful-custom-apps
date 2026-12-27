@@ -1,5 +1,5 @@
-import { mountFieldApp } from '@field-apps/shared';
-import type { TSpacingValue } from '@field-apps/types';
+import { mountFieldApp } from '@custom-apps/shared';
+import type { TSpacingValue } from '@custom-apps/types';
 
 import { SpacingEditor } from './SpacingEditor';
 

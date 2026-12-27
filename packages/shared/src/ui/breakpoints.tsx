@@ -2,7 +2,7 @@ import { DesktopIcon, DeviceMobileCameraIcon, DeviceTabletIcon, LaptopIcon } fro
 import tokens from '@contentful/f36-tokens';
 import type { ReactElement } from 'react';
 
-import { BREAKPOINT_MIN_WIDTHS, type TBreakpoint } from '@field-apps/types';
+import { BREAKPOINT_MIN_WIDTHS, type TBreakpoint } from '@custom-apps/types';
 
 interface IBreakpointInfo {
     /** Short text shown under the icon, e.g. "≥768px". */
