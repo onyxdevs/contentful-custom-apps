@@ -1,5 +1,8 @@
 # Contentful Custom Apps
 
+[![CI](https://github.com/onyxdevs/contentful-custom-apps/actions/workflows/ci.yml/badge.svg)](https://github.com/onyxdevs/contentful-custom-apps/actions/workflows/ci.yml)
+[![License: MIT + Commons Clause](https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause-blue.svg)](LICENSE)
+
 Custom apps for [Contentful](https://www.contentful.com/), built on the [App Framework](https://www.contentful.com/developers/docs/extensibility/app-framework/): four field editors you install into your own organization. Three of them let editors lay out a page on a responsive 12-column grid without touching code; the fourth edits simple tables.
 
 | App                                                           | What editors control, per screen size                | Stored in           |
