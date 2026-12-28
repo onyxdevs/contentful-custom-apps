@@ -3,22 +3,25 @@
 [![CI](https://github.com/onyxdevs/contentful-custom-apps/actions/workflows/ci.yml/badge.svg)](https://github.com/onyxdevs/contentful-custom-apps/actions/workflows/ci.yml)
 [![License: MIT + Commons Clause](https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause-blue.svg)](LICENSE)
 
-Custom apps for [Contentful](https://www.contentful.com/), built on the [App Framework](https://www.contentful.com/developers/docs/extensibility/app-framework/): four field editors you install into your own organization. Three of them let editors lay out a page on a responsive 12-column grid without touching code; the fourth edits simple tables.
+Custom apps for [Contentful](https://www.contentful.com/), built on the [App Framework](https://www.contentful.com/developers/docs/extensibility/app-framework/): five field editors you install into your own organization. Page Layout places a page's entries on a CSS grid, in one field; three more let editors lay out a page on a responsive 12-column grid without touching code; the fifth edits simple tables.
 
-| App                                                           | What editors control, per screen size                | Stored in           |
-| ------------------------------------------------------------- | ---------------------------------------------------- | ------------------- |
-| [Grid Alignment](apps/grid-alignment)                         | Flex direction, cross-axis, main-axis and text align | a JSON object field |
-| [Grid Column Responsiveness](apps/grid-column-responsiveness) | Column width, offset, order and visibility           | a JSON object field |
-| [Grid Spacing](apps/grid-spacing)                             | Top, right, bottom and left spacing                  | a JSON object field |
-| [Table](apps/table)                                           | Rows and columns of text, header row and column      | a JSON object field |
+| App                                                           | What editors control, per screen size                                                                           | Stored in                                              |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| [Page Layout](apps/page-layout)                               | Where each entry stands on the page's grid, its size, alignment and layer; the grid's columns, rows and spacing | a JSON object field, and a list of references it keeps |
+| [Grid Alignment](apps/grid-alignment)                         | Flex direction, cross-axis, main-axis and text align                                                            | a JSON object field                                    |
+| [Grid Column Responsiveness](apps/grid-column-responsiveness) | Column width, offset, order and visibility                                                                      | a JSON object field                                    |
+| [Grid Spacing](apps/grid-spacing)                             | Top, right, bottom and left spacing                                                                             | a JSON object field                                    |
+| [Table](apps/table)                                           | Rows and columns of text, header row and column                                                                 | a JSON object field                                    |
+
+![The Page Layout editor: three cards over a picture, the second one selected](docs/images/page-layout.png)
 
 ![The table editor being filled in, with the stored JSON updating beside it](docs/images/table-demo.gif)
 
-Each app is independent: install only the ones you need. How the three grid apps fit together, and how to turn their values into CSS, is explained in [docs/grid-system.md](docs/grid-system.md).
+Each app is independent: install only the ones you need. How the three grid apps fit together, how Page Layout does without them, and how to turn their values into CSS, is explained in [docs/grid-system.md](docs/grid-system.md).
 
 ## Background
 
-I wrote these apps in 2022–2023, on Create React App and React 17, and they sat untouched for years. In 2026 they were rebuilt on a current stack (Vite, React 19, Forma 36 v6), given tests, a cleaner stored format and a local playground, and published here. The editors look and work much as they did; nearly everything underneath is new.
+I wrote these apps in 2022–2023, on Create React App and React 17, and they sat untouched for years. In 2026 they were rebuilt on a current stack (Vite, React 19, Forma 36 v6), given tests, a cleaner stored format and a local playground, and published here. The editors look and work much as they did; nearly everything underneath is new. Page Layout is the exception: it was written in 2026, for pages that are easier to lay out on one CSS grid than with row and column entries.
 
 ## Try it locally
 
@@ -36,6 +39,7 @@ yarn dev
 | Grid Spacing               | http://localhost:3002 |
 | Grid Alignment             | http://localhost:3003 |
 | Table                      | http://localhost:3004 |
+| Page Layout                | http://localhost:3005 |
 
 Opened directly in a browser tab, an app runs in a **playground**: the real editor wired to an in-memory field, next to a live view of the JSON it would store. Inside Contentful the same build talks to the real field instead.
 
@@ -43,7 +47,7 @@ Requires Node.js 22.12 or newer.
 
 ## Install an app in Contentful
 
-The steps are the same for every app; `table` is used as the example.
+The steps are the same for every app; `table` is used as the example. Page Layout also needs a second field on the content type: see [its README](apps/page-layout/README.md#set-up-the-content-type).
 
 1. **Create the app definition** (once per organization):
 
@@ -72,25 +76,30 @@ apps/
   grid-alignment/              one Vite app per editor
   grid-column-responsiveness/
   grid-spacing/
+  page-layout/
   table/
 packages/
   types/                       TypeScript types for the stored JSON values
   shared/                      SDK hooks, playground, breakpoint table, test helpers
 docs/
-  grid-system.md               how the grid apps fit together
+  grid-system.md               how the grid apps fit together, and how to render a page layout
+scripts/
+  capture-media.mjs            retakes the pictures in docs/images
+  fake-contentful.mjs          runs Page Layout as Contentful does, without a space
 ```
 
 ## Scripts
 
-| Command                                 | What it does                                    |
-| --------------------------------------- | ----------------------------------------------- |
-| `yarn dev`                              | Start every app's dev server                    |
-| `yarn workspace @custom-apps/<app> dev` | Start one app                                   |
-| `yarn build`                            | Build every app into `apps/<app>/dist`          |
-| `yarn test`                             | Run all tests once (`yarn test:watch` to watch) |
-| `yarn type-check`                       | Type-check every workspace                      |
-| `yarn lint` / `yarn lint:fix`           | ESLint and Stylelint                            |
-| `yarn format` / `yarn format:check`     | Prettier                                        |
+| Command                                 | What it does                                                                                       |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `yarn dev`                              | Start every app's dev server                                                                       |
+| `yarn workspace @custom-apps/<app> dev` | Start one app                                                                                      |
+| `yarn build`                            | Build every app into `apps/<app>/dist`                                                             |
+| `yarn test`                             | Run all tests once (`yarn test:watch` to watch)                                                    |
+| `yarn type-check`                       | Type-check every workspace                                                                         |
+| `yarn lint` / `yarn lint:fix`           | ESLint and Stylelint                                                                               |
+| `yarn format` / `yarn format:check`     | Prettier                                                                                           |
+| `yarn docs:media`                       | Retake every picture in `docs/images` from the running apps (needs Chrome, and ffmpeg for the GIF) |
 
 ## Design notes
 

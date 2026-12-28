@@ -38,6 +38,10 @@ Tests live next to the code as `*.test.ts(x)` and run with Vitest and Testing Li
 
 The JSON these apps store is their public interface: front ends read it. If a change alters it, update `packages/types`, the app's README and `docs/grid-system.md` in the same pull request, and say so in the description.
 
+## Types
+
+Interfaces are prefixed `I`, type aliases `T` and enums `E`. A file's interfaces and type aliases live beside it in `<File>.types.ts` (`.types.tsx` for a `.tsx` file) and are imported from there; tests and `packages/types` are the exceptions.
+
 ## Commit messages
 
 One tag, then an imperative summary; optional bullet points explaining _why_:

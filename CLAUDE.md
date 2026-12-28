@@ -1,6 +1,6 @@
 # Contentful Custom Apps
 
-Four Contentful App Framework field editors (JSON object fields): three for a responsive 12-column grid, one for tables. Yarn 4 monorepo, Vite 8, React 19, Forma 36 v6, TypeScript 6.0, Vitest. Node >= 22.12 (`nvm use`).
+Five Contentful App Framework field editors (JSON object fields): three for a responsive 12-column grid, one for tables, and `page-layout`, which places entries on a CSS grid. Yarn 4 monorepo, Vite 8, React 19, Forma 36 v6, TypeScript 6.0, Vitest. Node >= 22.12 (`nvm use`).
 
 <!-- Maintainer note: keep this file short. Add a line only when the same mistake happens twice. -->
 
@@ -17,7 +17,7 @@ Workspace packages are consumed as TypeScript source (no build step, no `dist`).
 ## Commands
 
 ```bash
-yarn dev                                   # all apps: 3001 responsiveness, 3002 spacing, 3003 alignment, 3004 table
+yarn dev                                   # all apps: 3001 responsiveness, 3002 spacing, 3003 alignment, 3004 table, 3005 page-layout
 yarn workspace @custom-apps/table dev       # one app
 yarn test                                  # vitest, all workspaces
 yarn vitest run apps/table                 # one app's tests
@@ -25,7 +25,7 @@ yarn docs:media                            # regenerate docs/images (needs yarn 
 yarn type-check && yarn lint && yarn format:check && yarn test && yarn build   # what CI runs
 ```
 
-Opened outside Contentful's iframe, an app renders the playground (in-memory field + live JSON). Use it to look at a change; there is no need for a Contentful space.
+Opened outside Contentful's iframe, an app renders the playground (in-memory field + live JSON). Use it to look at a change; there is no need for a Contentful space. `page-layout`'s code for inside Contentful (`src/contentful/`) is tried with `scripts/fake-contentful.mjs`.
 
 ## Working agreements
 

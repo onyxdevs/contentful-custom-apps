@@ -1,0 +1,408 @@
+/*
+ * Forma 36's components draw everything they have. Here is only what it has no part for, the canvas and
+ * what lies on it, and the few sizes its components leave to their user; all in its tokens.
+ */
+
+/* --- Canvas ------------------------------------------------------------- */
+
+.stage {
+    /* Border and padding of the frame around the grid: the line numbers stand outside it */
+    --frame: 0px;
+
+    /* Room on the left for the row numbers and, beside them, the rows' sizes */
+    padding: 1.625rem 0.5rem 0.5rem 5rem;
+    outline: none;
+}
+
+.frame {
+    margin: 0 auto;
+}
+
+.xs {
+    --frame: 9px;
+}
+
+.xs .frame {
+    max-width: 17rem;
+    padding: 8px;
+    border: 1px solid var(--gray-300);
+    border-radius: 12px;
+    box-shadow: var(--box-shadow-default);
+}
+
+.md .frame {
+    max-width: 30rem;
+}
+
+/*
+ * Items lie on layers from -99 to 99, and none of them leaves the sheet: it holds them and what the
+ * canvas draws over them, which is lines on 100, sizes and the drop preview on 101, a held item on 102.
+ * The background is the sheet's, so that an item under layer 0 is still over it.
+ */
+.sheet {
+    position: relative;
+    background: var(--gray-100);
+    isolation: isolate;
+}
+
+.grid {
+    display: grid;
+    grid-auto-rows: minmax(2.5rem, auto);
+}
+
+/*
+ * Half the gap between two neighbours: the page's own when it has one, and never less than what
+ * tells two items apart. The grid itself has none, so its lines stay where its tracks meet.
+ * The cell keeps the whole place, which is what is measured: the item stands in it where it is told to.
+ */
+.cell {
+    display: grid;
+    place-items: var(--stand-down, stretch) var(--stand-across, stretch);
+    min-width: 0;
+    padding: max(var(--spacing-2xs), calc(var(--gap-row, 0px) / 2))
+        max(var(--spacing-2xs), calc(var(--gap-column, 0px) / 2));
+}
+
+.item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--border-radius-medium);
+}
+
+.draggable {
+    cursor: grab;
+    touch-action: none;
+}
+
+/* Lifted off the canvas while the pointer carries it */
+.dragging {
+    box-shadow: 0 8px 24px rgb(25 37 50 / 20%);
+    opacity: 0.92;
+    cursor: grabbing;
+    will-change: transform;
+}
+
+.group {
+    gap: 0.25rem;
+    margin: 0.3125rem;
+    padding: 0.4375rem;
+    border: 1px dashed var(--gray-400);
+    background: var(--color-white);
+}
+
+.child {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--border-radius-medium);
+}
+
+.child:has(.picture) {
+    flex: 1;
+}
+
+.emptyGroup {
+    text-align: center;
+}
+
+.item:focus-visible,
+.child:focus-visible {
+    outline: none;
+    box-shadow: var(--glow-primary);
+}
+
+.selected,
+.selected:focus-visible {
+    outline: 1px solid var(--blue-600);
+    outline-offset: -1px;
+    box-shadow: var(--glow-primary);
+}
+
+.group.selected {
+    border-color: transparent;
+}
+
+.picture {
+    display: flex;
+    flex: 1;
+    gap: var(--spacing-2xs);
+    align-items: flex-start;
+    min-height: 8.5rem;
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius-medium);
+}
+
+.child .picture {
+    min-height: 3.5rem;
+}
+
+/* White, to stand out on any image: none of the badge's variants is */
+.picture > .pictureLabel {
+    background: var(--color-white);
+}
+
+/* At the end of the row, where a card has its own */
+.picture > .pictureActions {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* A long title gives way to the status, not the other way round */
+.pictureStatus {
+    flex-shrink: 0;
+}
+
+/* The canvas moves the card, so the card itself takes no click */
+.card {
+    flex: 1;
+    min-width: 0;
+    pointer-events: none;
+}
+
+/* All but its actions menu */
+.card button {
+    pointer-events: auto;
+}
+
+/* Forma lets a card's header wrap, which puts the actions under the status in a narrow cell: the content type gives way */
+.card div:has(> div > [data-test-id='cf-ui-card-actions']) {
+    flex-wrap: nowrap;
+}
+
+.card div:has(> div > [data-test-id='cf-ui-card-actions']) > :first-child {
+    min-width: 0;
+}
+
+.card div:has(> div > [data-test-id='cf-ui-card-actions']) > :first-child > * {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card div:has(> div > [data-test-id='cf-ui-card-actions']) > :not(:first-child) {
+    flex-shrink: 0;
+}
+
+.handle {
+    position: absolute;
+    z-index: 3;
+    box-sizing: border-box;
+    border: 1px solid var(--blue-600);
+    border-radius: var(--border-radius-small);
+    background: var(--color-white);
+}
+
+.left,
+.right {
+    top: calc(50% - 11px);
+    width: 8px;
+    height: 22px;
+    cursor: ew-resize;
+}
+
+.top,
+.bottom {
+    left: calc(50% - 11px);
+    width: 22px;
+    height: 8px;
+    cursor: ns-resize;
+}
+
+.left {
+    left: -5px;
+}
+
+.right {
+    right: -5px;
+}
+
+.top {
+    top: -5px;
+}
+
+.bottom {
+    bottom: -5px;
+}
+
+.columnLine,
+.rowLine {
+    position: absolute;
+    z-index: 100;
+    background: var(--blue-400);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.columnLine {
+    top: 0;
+    width: 1px;
+    margin-left: -0.5px;
+}
+
+.rowLine {
+    left: 0;
+    height: 1px;
+    margin-top: -0.5px;
+}
+
+.columnNumber,
+.rowNumber {
+    position: absolute;
+    color: var(--blue-600);
+    font-size: var(--font-size-s);
+    font-weight: var(--font-weight-medium);
+    line-height: 1;
+    pointer-events: none;
+}
+
+.columnNumber {
+    top: calc(-1 * var(--frame) - 1.125rem);
+    transform: translateX(-50%);
+}
+
+.rowNumber {
+    left: calc(-1 * var(--frame) - 1rem);
+    transform: translateY(-50%);
+}
+
+/* A track's size, between the numbers of its two lines */
+.track {
+    position: absolute;
+    z-index: 101;
+    padding: 0 var(--spacing-2xs);
+    border: 0;
+    border-radius: var(--border-radius-small);
+    background: transparent;
+    color: var(--gray-600);
+    font: inherit;
+    font-size: var(--font-size-s);
+    line-height: 1.5rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.track:focus-visible {
+    outline: none;
+    box-shadow: var(--glow-primary);
+}
+
+.track:disabled {
+    cursor: default;
+}
+
+.track:hover:not(:disabled),
+.track[aria-expanded='true'] {
+    background: var(--gray-200);
+    color: var(--gray-900);
+}
+
+.columnTrack {
+    top: calc(-1 * var(--frame) - 1.5rem);
+    transform: translateX(-50%);
+}
+
+/* Read like every other label, so it ends where the row numbers begin and a long one is cut short */
+.rowTrack {
+    right: calc(100% + var(--frame) + 1.25rem);
+    max-width: 3.5rem;
+    overflow: hidden;
+    transform: translateY(-50%);
+    text-overflow: ellipsis;
+}
+
+.trackForm {
+    width: 17rem;
+}
+
+.ghost {
+    position: absolute;
+    z-index: 101;
+    box-sizing: border-box;
+    border: 1px dashed var(--blue-600);
+    border-radius: var(--border-radius-medium);
+    background: rgb(3 111 227 / 14%);
+    pointer-events: none;
+    transition:
+        left 120ms ease-out,
+        top 120ms ease-out,
+        width 120ms ease-out,
+        height 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ghost {
+        transition: none;
+    }
+}
+
+/* --- Strip -------------------------------------------------------------- */
+
+.strip {
+    padding: var(--spacing-s) var(--spacing-m);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius-medium);
+    background: var(--color-white);
+}
+
+.settings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+}
+
+/* A name and its controls. Every name is as wide, so that the controls start on one line down the panel */
+.setting {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 8rem) minmax(0, 1fr);
+    gap: 0 var(--spacing-m);
+    padding-top: var(--spacing-s);
+    border-top: 1px solid var(--gray-200);
+}
+
+/* As tall as the controls beside it, so that it stands on their line */
+.settingName {
+    line-height: 2rem;
+}
+
+.value {
+    min-height: 2rem;
+}
+
+/* Also one step in, beside the word that says what it counts */
+.value .number {
+    width: 3.75rem;
+}
+
+.value .share {
+    width: 3rem;
+}
+
+.value .size {
+    width: 9rem;
+}
+
+.value .length {
+    width: 5.5rem;
+}
+
+/* Read by a screen reader only */
+.unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/*
+ * Forma draws an icon anew each time its button is drawn again. A press that lands on the drawing, right
+ * after a box was left (which draws the panel again), would lose it before the release, and the browser
+ * sends no click then. So a press goes through the drawing to the button, which stays.
+ */
+.editor button svg {
+    pointer-events: none;
+}

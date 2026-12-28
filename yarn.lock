@@ -1172,6 +1172,26 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@custom-apps/page-layout@workspace:apps/page-layout":
+  version: 0.0.0-use.local
+  resolution: "@custom-apps/page-layout@workspace:apps/page-layout"
+  dependencies:
+    "@contentful/app-scripts": "npm:^4.1.16"
+    "@contentful/app-sdk": "npm:^5.2.0"
+    "@contentful/f36-components": "npm:^6.37.2"
+    "@contentful/f36-icon": "npm:^6.37.2"
+    "@contentful/f36-icons": "npm:^6.37.2"
+    "@contentful/f36-tokens": "npm:^6.3.1"
+    "@custom-apps/shared": "workspace:*"
+    "@custom-apps/types": "workspace:*"
+    "@phosphor-icons/react": "npm:2.1.8"
+    react: "npm:^19.3.1"
+    react-dom: "npm:^19.3.1"
+    typescript: "npm:~6.0.3"
+    vite: "npm:^8.4.6"
+  languageName: unknown
+  linkType: soft
+
 "@custom-apps/shared@workspace:*, @custom-apps/shared@workspace:packages/shared":
   version: 0.0.0-use.local
   resolution: "@custom-apps/shared@workspace:packages/shared"

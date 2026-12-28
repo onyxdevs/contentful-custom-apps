@@ -11,6 +11,7 @@ body:
               - Grid Column Responsiveness
               - Grid Spacing
               - Table
+              - Page Layout
       validations:
           required: true
     - type: textarea
