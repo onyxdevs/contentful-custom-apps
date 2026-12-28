@@ -1,7 +1,7 @@
 {
     "name": "contentful-custom-apps",
     "version": "1.0.0",
-    "description": "Custom field editors for Contentful: responsive grid alignment, column responsiveness, spacing, and tables",
+    "description": "Custom field editors for Contentful: page layouts on a CSS grid, responsive grid alignment, column responsiveness, spacing, and tables",
     "private": true,
     "type": "module",
     "workspaces": [

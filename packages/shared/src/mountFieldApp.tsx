@@ -1,4 +1,4 @@
-import { init, locations, type FieldAppSDK, type KnownAppSDK } from '@contentful/app-sdk';
+import { init, locations, type DialogAppSDK, type FieldAppSDK, type KnownAppSDK } from '@contentful/app-sdk';
 import { GlobalStyles, Note } from '@contentful/f36-components';
 import { StrictMode, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -16,6 +16,7 @@ import { FieldSdkProvider } from './sdk/FieldSdkProvider';
  */
 export function mountFieldApp(editor: ComponentType, options: IMountFieldAppOptions): void {
     const Editor = editor;
+    const Dialog = options.dialog;
     const container = document.getElementById('root');
 
     if (!container) {
@@ -47,6 +48,17 @@ export function mountFieldApp(editor: ComponentType, options: IMountFieldAppOpti
 
     init((sdk: KnownAppSDK) => {
         const isField = sdk.location.is(locations.LOCATION_ENTRY_FIELD);
+
+        if (Dialog && sdk.location.is(locations.LOCATION_DIALOG)) {
+            root.render(
+                <StrictMode>
+                    <GlobalStyles />
+                    <Dialog sdk={sdk as DialogAppSDK} />
+                </StrictMode>,
+            );
+
+            return;
+        }
 
         root.render(
             <StrictMode>

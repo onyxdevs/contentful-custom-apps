@@ -1,3 +1,6 @@
+import type { DialogAppSDK } from '@contentful/app-sdk';
+import type { ComponentType } from 'react';
+
 import type { IPlaygroundSample } from './playground/Playground.types';
 
 export interface IMountFieldAppOptions {
@@ -7,4 +10,6 @@ export interface IMountFieldAppOptions {
     id: string;
     /** Ready-made values offered in the playground. */
     samples?: readonly IPlaygroundSample[];
+    /** What the app shows when it opens itself in a dialog (`sdk.dialogs.openCurrentApp`). */
+    dialog?: ComponentType<{ sdk: DialogAppSDK }>;
 }
