@@ -158,6 +158,11 @@ function host() {
     });
 
     const change = (field, locale, value) => {
+        // The names come in a message from the app's frame: only a field and a language the fake has are written
+        if (!Object.hasOwn(values, field) || locale !== LOCALE) {
+            throw new Error(`The fake has no field ${field} in ${locale}`);
+        }
+
         fake.writes.push({ field, value });
 
         if (value === undefined) delete values[field][locale];
