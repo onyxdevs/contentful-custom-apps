@@ -1,15 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useFieldSdk } from './FieldSdkProvider';
-
-export interface IFieldValue<TValue> {
-    /** The stored value, or `undefined` while the field is empty. */
-    value: TValue | undefined;
-    /** Stores a new value. Passing `undefined` empties the field. */
-    setValue: (next: TValue | undefined) => void;
-    /** `true` when the user may not edit the field (no permission, or the entry is locked). */
-    isDisabled: boolean;
-}
+import type { IFieldValue } from './useFieldValue.types';
 
 const isSame = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 

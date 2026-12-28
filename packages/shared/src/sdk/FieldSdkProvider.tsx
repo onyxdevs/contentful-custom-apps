@@ -1,13 +1,9 @@
-import { createContext, useContext, useEffect, type ReactElement, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, type ReactElement } from 'react';
 
+import type { IFieldSdkProviderProps } from './FieldSdkProvider.types';
 import type { IFieldSdk } from './types';
 
 const FieldSdkContext = createContext<IFieldSdk | null>(null);
-
-interface IFieldSdkProviderProps {
-    sdk: IFieldSdk;
-    children: ReactNode;
-}
 
 /** Makes the field SDK available to the editor and keeps the iframe as tall as its content. */
 export function FieldSdkProvider({ sdk, children }: IFieldSdkProviderProps): ReactElement {

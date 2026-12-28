@@ -23,8 +23,7 @@ import {
     parseSpan,
     toChoices,
 } from './options';
-
-type TProperty = keyof IColumnResponsiveness;
+import type { TProperty } from './ResponsivenessEditor.types';
 
 const COLUMNS: readonly IBreakpointTableColumn<TProperty>[] = [
     { key: 'span', label: 'Width' },

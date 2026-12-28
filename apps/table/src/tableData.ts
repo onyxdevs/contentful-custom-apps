@@ -1,6 +1,6 @@
 import type { ITableValue } from '@custom-apps/types';
 
-type TRows = string[][];
+import type { TRows, TParsedTable } from './tableData.types';
 
 /** Pads short rows with empty cells so every row is as long as the longest one. */
 export const toRectangle = (rows: readonly (readonly string[])[]): TRows => {
@@ -48,8 +48,6 @@ export const toTableValue = (
     rows.length === 0 || columnCount(rows) === 0
         ? undefined
         : { rows, headerRow: headers.headerRow, headerColumn: headers.headerColumn };
-
-export type TParsedTable = { rows: TRows; error?: undefined } | { rows?: undefined; error: string };
 
 const parseJsonRows = (text: string): TParsedTable => {
     let data: unknown;

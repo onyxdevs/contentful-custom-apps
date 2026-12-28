@@ -1,16 +1,10 @@
-import { render, screen, type RenderResult } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { ReactElement } from 'react';
 
-import { createMockFieldSdk, type IMockFieldSdk } from '../sdk/createMockFieldSdk';
+import { createMockFieldSdk } from '../sdk/createMockFieldSdk';
 import { FieldSdkProvider } from '../sdk/FieldSdkProvider';
-
-interface IRenderEditorResult extends RenderResult {
-    sdk: IMockFieldSdk;
-    user: UserEvent;
-    /** Number of writes (set or remove) the editor has made to the field. */
-    writeCount: () => number;
-}
+import type { IRenderEditorResult } from './renderEditor.types';
 
 /** Renders an editor against a mock field holding `initialValue`. */
 export function renderEditor(

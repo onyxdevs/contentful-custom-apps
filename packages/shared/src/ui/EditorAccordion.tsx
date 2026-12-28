@@ -1,11 +1,7 @@
 import { Accordion, Flex } from '@contentful/f36-components';
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 
-interface IEditorAccordionProps {
-    /** Text of the bar that expands and collapses the editor. */
-    title: string;
-    children: ReactNode;
-}
+import type { IEditorAccordionProps } from './EditorAccordion.types';
 
 /**
  * The collapsible frame every editor sits in. Editors start collapsed so a long
