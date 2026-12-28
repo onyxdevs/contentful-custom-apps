@@ -1,15 +1,8 @@
 import { FormControl, ModalConfirm, Textarea } from '@contentful/f36-components';
 import { useState, type ReactElement } from 'react';
 
+import type { IPasteModalProps } from './PasteModal.types';
 import { parsePastedTable } from './tableData';
-
-interface IPasteModalProps {
-    isShown: boolean;
-    /** Whether confirming will overwrite cells that already contain text. */
-    willReplaceContent: boolean;
-    onClose: () => void;
-    onPaste: (rows: string[][]) => void;
-}
 
 export function PasteModal({ isShown, willReplaceContent, onClose, onPaste }: IPasteModalProps): ReactElement {
     const [text, setText] = useState('');

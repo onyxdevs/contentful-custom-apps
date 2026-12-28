@@ -1,26 +1,8 @@
 import { Select } from '@contentful/f36-components';
 import type { ReactElement } from 'react';
 
-import type { TBreakpoint } from '@custom-apps/types';
-
 import { inheritLabel } from './breakpoints';
-
-export interface IInheritSelectOption {
-    value: string;
-    label: string;
-}
-
-interface IInheritSelectProps {
-    /** Accessible name, as given by `BreakpointTable`'s `renderCell`. */
-    label: string;
-    breakpoint: TBreakpoint;
-    /** The chosen option's value, or `undefined` when nothing is set at this breakpoint. */
-    value: string | undefined;
-    options: readonly IInheritSelectOption[];
-    isDisabled: boolean;
-    /** Called with the chosen value, or `undefined` when the user picks "Inherit". */
-    onChange: (value: string | undefined) => void;
-}
+import type { IInheritSelectProps } from './InheritSelect.types';
 
 /** A dropdown whose first choice means "not set here": "Default" on `xs`, "Inherit" above it. */
 export function InheritSelect({

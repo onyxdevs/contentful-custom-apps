@@ -1,28 +1,10 @@
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 
-import { BREAKPOINTS, type TBreakpoint } from '@custom-apps/types';
+import { BREAKPOINTS } from '@custom-apps/types';
 
 import { BREAKPOINT_INFO, BreakpointIcon } from './breakpoints';
 import styles from './BreakpointTable.module.css';
-
-export interface IBreakpointTableColumn<TKey extends string> {
-    key: TKey;
-    /** Header text; also used to build each input's accessible label. */
-    label: string;
-    /** Optional richer header (for example a link to documentation). */
-    header?: ReactNode;
-}
-
-interface IBreakpointTableProps<TKey extends string> {
-    /** Names the table for assistive technology. */
-    caption: string;
-    columns: readonly IBreakpointTableColumn<TKey>[];
-    /**
-     * Renders the control for one breakpoint and column. `label` is the accessible
-     * name to give it ("Direction, tablets and up").
-     */
-    renderCell: (breakpoint: TBreakpoint, column: TKey, label: string) => ReactNode;
-}
+import type { IBreakpointTableProps } from './BreakpointTable.types';
 
 /** One row per breakpoint (smallest first), one column per editable property. */
 export function BreakpointTable<TKey extends string>({

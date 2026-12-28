@@ -3,17 +3,8 @@ import { GlobalStyles, Note } from '@contentful/f36-components';
 import { StrictMode, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import type { IPlaygroundSample } from './playground/Playground';
+import type { IMountFieldAppOptions } from './mountFieldApp.types';
 import { FieldSdkProvider } from './sdk/FieldSdkProvider';
-
-interface IMountFieldAppOptions {
-    /** App name, shown in the local playground. */
-    title: string;
-    /** Short id used to keep the playground value in localStorage. */
-    id: string;
-    /** Ready-made values offered in the playground. */
-    samples?: readonly IPlaygroundSample[];
-}
 
 /**
  * Entry point shared by every app.

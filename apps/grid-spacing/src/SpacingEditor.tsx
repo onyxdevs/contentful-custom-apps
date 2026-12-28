@@ -12,6 +12,7 @@ import {
 import type { TBreakpoint, TSpacing, TSpacingSide, TSpacingValue } from '@custom-apps/types';
 
 import { isCssSpacing } from './cssLength';
+import type { TCellKey } from './SpacingEditor.types';
 
 const COLUMNS: readonly IBreakpointTableColumn<TSpacingSide>[] = [
     { key: 'top', label: 'Top' },
@@ -19,8 +20,6 @@ const COLUMNS: readonly IBreakpointTableColumn<TSpacingSide>[] = [
     { key: 'bottom', label: 'Bottom' },
     { key: 'left', label: 'Left' },
 ];
-
-type TCellKey = `${TBreakpoint}.${TSpacingSide}`;
 
 export function SpacingEditor(): ReactElement {
     const { value, setValue, isDisabled } = useFieldValue<TSpacingValue>();

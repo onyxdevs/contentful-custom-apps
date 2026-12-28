@@ -1,25 +1,10 @@
 import { Button, Flex, Heading, Note, Paragraph, Subheading, Switch } from '@contentful/f36-components';
-import { useEffect, useMemo, useState, type ComponentType, type ReactElement } from 'react';
+import { useEffect, useMemo, useState, type ReactElement } from 'react';
 
 import { createMockFieldSdk } from '../sdk/createMockFieldSdk';
 import { FieldSdkProvider } from '../sdk/FieldSdkProvider';
 import styles from './Playground.module.css';
-
-export interface IPlaygroundSample {
-    label: string;
-    value: unknown;
-}
-
-interface IPlaygroundProps {
-    /** App name shown in the heading. */
-    title: string;
-    /** Namespaces the value kept in localStorage, so each app remembers its own. */
-    storageKey: string;
-    /** The editor component to run. */
-    editor: ComponentType;
-    /** Ready-made values to load with one click. */
-    samples?: readonly IPlaygroundSample[];
-}
+import type { IPlaygroundProps } from './Playground.types';
 
 const readStored = (storageKey: string): unknown => {
     try {

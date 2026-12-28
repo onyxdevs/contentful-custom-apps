@@ -31,6 +31,7 @@ Opened outside Contentful's iframe, an app renders the playground (in-memory fie
 
 - Commits: one tag + imperative summary, bullets explain _why_. Tags: `[FEAT] [FIX] [TEST] [DOCS] [CHORE] [CI]`.
 - Interfaces are prefixed `I`, type aliases `T`, enums `E` (lint-enforced).
+- A file's interfaces and type aliases live beside it in `<File>.types.ts` (`.types.tsx` for a `.tsx` file), exported, and are imported from there. Tests and `packages/types` are the exceptions.
 - A fix needs a test that fails without it. Assert the exact stored value.
 - `*.pdf` and `_private/` are git-ignored client reference material: never commit, quote or name the client from them.
 

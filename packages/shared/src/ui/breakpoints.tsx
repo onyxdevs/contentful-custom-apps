@@ -4,15 +4,7 @@ import type { ReactElement } from 'react';
 
 import { BREAKPOINT_MIN_WIDTHS, type TBreakpoint } from '@custom-apps/types';
 
-interface IBreakpointInfo {
-    /** Short text shown under the icon, e.g. "≥768px". */
-    title: string;
-    /** Spoken name, used in the accessible labels of the inputs. */
-    name: string;
-    Icon: typeof DesktopIcon;
-    /** Landscape variants reuse the portrait icon, rotated. */
-    isLandscape?: boolean;
-}
+import type { IBreakpointInfo } from './breakpoints.types';
 
 const minWidth = (breakpoint: TBreakpoint): string => `≥${BREAKPOINT_MIN_WIDTHS[breakpoint]}px`;
 

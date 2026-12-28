@@ -30,8 +30,7 @@ import {
     toTableValue,
 } from './tableData';
 import styles from './TableEditor.module.css';
-
-type TPendingRemoval = { kind: 'row' | 'column'; index: number };
+import type { TPendingRemoval } from './TableEditor.types';
 
 export function TableEditor(): ReactElement {
     const { value, setValue, isDisabled } = useFieldValue<ITableValue>();

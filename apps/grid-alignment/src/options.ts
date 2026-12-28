@@ -1,8 +1,4 @@
-import type { IAlignment } from '@custom-apps/types';
-
-type TOptions = {
-    readonly [TKey in keyof IAlignment]-?: readonly { value: NonNullable<IAlignment[TKey]>; label: string }[];
-};
+import type { TOptions } from './options.types';
 
 /** The choices offered for each property. The stored value is the CSS keyword itself. */
 export const ALIGNMENT_OPTIONS: TOptions = {
